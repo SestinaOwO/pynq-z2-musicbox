@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Musicbox · 数字八音盒</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Musicbox 首页"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>MUSICBOX<span class="brand-caption">数字八音盒 / V8</span></span></a>
+      <div class="collection-head"><span>我的曲目</span><span id="libraryCount">00</span></div>
+      <button class="add-track" id="chooseButton"><span>＋</span> 导入曲目</button>
+      <input type="file" id="fileInput" accept=".mid,.midi,.wav,.flac,.ogg,.mp3" multiple hidden>
+      <div class="library" id="library"><div class="library-empty">从一首喜欢的旋律开始。<br><small>MIDI · WAV · FLAC · OGG · MP3</small></div></div>
+      <div class="sidebar-bottom">
+        <div class="device-label"><span class="status-dot" id="connectionDot"></span><span id="connectionLabel">开发板未连接</span></div>
+        <p id="deviceSubtitle">Zynq · 八声部金属泛音</p>
+        <button class="text-button" id="openSettings">连接与设置 <span>↗</span></button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><div><span class="eyebrow">YOUR LITTLE SOUND SPACE</span><h1>让旋律，轻轻响起。</h1></div><button id="settingsButton" class="outline-button"><span aria-hidden="true">⚙</span> 连接与设置</button></header>
+      <section id="conversionPanel" class="conversion-panel" hidden aria-label="音频转换进度">
+        <div class="conversion-heading"><strong>正在转换音频</strong><button id="cancelConversion" class="text-button">取消转换</button></div>
+        <p id="conversionMessage" role="status">正在准备…</p>
+        <progress id="conversionProgress" max="100" value="0"></progress>
+      </section>
+      <section class="instrument-card" aria-labelledby="visualTitle">
+        <div class="card-heading">
+          <h2 id="visualTitle">音符轨道</h2>
+          <span class="mode-chip" id="visualMode">待机</span>
+        </div>
+        <div class="instrument" id="instrument">
+          <div class="roll-guide"><span>未来 2.4 秒</span><span id="pitchRange">低音 → 高音</span></div>
+          <div class="pitch-columns note-roll" id="noteRoll" aria-hidden="true"></div>
+          <div class="trigger-line"><span>触发线</span></div>
+          <div class="pitch-columns tines" id="tines"></div>
+          <div class="bridge" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div class="visual-caption"><span>按乐谱音高分为八组，色块到线时触发拨片。</span><button id="previewButton" class="text-button" disabled>预览动效 <span>↗</span></button></div>
+      </section>
+      <section class="player-card" aria-labelledby="trackTitle">
+        <div class="track-info"><div class="track-art" aria-hidden="true">♫</div><div class="track-copy"><span class="eyebrow" id="trackKicker">READY WHEN YOU ARE</span><h2 id="trackTitle">选择你的第一首曲目</h2><p id="trackDescription">导入 MIDI 或音频，转换后上传播放。</p></div><span id="formatChip" class="format-chip">MIDI</span></div>
+        <div class="timeline-row"><span id="currentTime">00:00</span><div class="timeline" role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="playProgress"></div></div><span id="totalTime">00:00</span></div>
+        <div class="transport"><div class="upload-area"><button id="uploadButton" class="outline-button" disabled><span aria-hidden="true">↑</span> 上传到开发板</button><span id="uploadStatus">尚未上传</span></div><div class="transport-center"><button id="stopButton" class="icon-button" title="停止并静音" aria-label="停止并静音" disabled>■</button><button id="playButton" class="play-button" disabled><span aria-hidden="true">▶</span> 播放</button><button id="restartButton" class="icon-button" title="从头重播" aria-label="从头重播" disabled>↺</button></div><div class="gain-area"><span>数字增益</span><strong id="gainLabel">—</strong></div></div>
+        <div class="upload-track" hidden id="uploadTrack"><div id="uploadProgress"></div></div>
+      </section>
+      <section class="bottom-grid">
+        <div class="status-card"><span class="eyebrow">PLAYBACK STATUS</span><div class="status-title"><span class="status-dot" id="playbackDot"></span><h3 id="statusTitle">准备就绪</h3></div><p id="statusMessage" role="status">选一首 MIDI，连接开发板，让八个声部开始共鸣。</p></div>
+        <div class="detail-card"><div class="detail-heading"><span class="eyebrow">THE SMALL DETAILS</span><span id="clipBadge" class="quiet-badge">削顶 · 未读取</span></div><div class="stats"><div><strong id="noteCount">—</strong><span>音符事件</span></div><div><strong>8</strong><span>独立声部</span></div><div><strong>48<span>k</span></strong><span>采样率 / Hz</span></div></div></div>
+      </section>
+      <details id="diagnostics" class="diagnostics">
+        <summary>曲目摘要与开发日志</summary>
+        <p id="scoreSummary">尚未选择曲目。</p>
+        <div class="log-toolbar">
+          <div class="demo-buttons" aria-label="板端演示指令">
+            <button id="helpButton" class="outline-button" disabled><code>h</code> 指令帮助</button>
+            <button id="melodyButton" class="outline-button" disabled><code>d</code> 小星星</button>
+            <button id="chordButton" class="outline-button" disabled><code>c</code> 和弦</button>
+            <button id="boardStatusButton" class="outline-button" disabled><code>r</code> 音频状态</button>
+            <button id="queryButton" class="outline-button" disabled><code>@Q</code> 播放状态</button>
+            <button id="logStopButton" class="outline-button" disabled>停止并静音</button>
+          </div>
+          <div class="log-downloads"><button id="downloadMidi" class="text-button" disabled>下载 MIDI ↓</button><button id="saveLog" class="text-button">导出日志 ↓</button></div>
+        </div>
+        <pre id="logText" aria-label="串口收发与播放器日志" tabindex="0"></pre>
+        <small class="log-caption">TX 为发送，RX 为板端回复。上传逐音符应答汇总显示。</small>
+      </details>
+      <footer><span>在电脑上选曲，让 FPGA 发声。</span><span>V8 PLAYER <i> / </i> V8 SOUND ENGINE</span></footer>
+    </main>
+  </div>
+  <dialog id="settingsDialog" class="settings-dialog">
+    <div class="dialog-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2>连接与设置</h2></div><button id="closeSettings" class="icon-button" aria-label="关闭设置">✕</button></div>
+    <div class="dialog-body">
+      <section class="setting-section"><h3>开发板连接</h3><p>开发板运行 V8 后，将串口交给网页。请先关闭占用该端口的串口终端。</p><div class="form-row"><label>串口<select id="portSelect"><option value="">选择端口</option></select></label><button id="refreshPorts" class="outline-button">刷新</button><button id="connectButton" class="primary-button">连接</button></div><label class="check-row"><input type="checkbox" id="readyCheck">开发板正在运行已验证的 V8 固件</label><small>115200 · 8N1。连接后可在“曲目摘要与开发日志”读取板端回复。</small></section>
+      <section class="setting-section">
+        <h3>音频转谱</h3>
+        <p>为 WAV、FLAC、OGG、MP3 选择转谱方式。更改后点击“应用并重新解析”。</p>
+        <div class="options-grid">
+          <label>转谱模式<select id="arrangementSelect"><option value="full" selected>丰富伴奏 · 保留和声</option><option value="melody">旋律优先 · 旋律保留 V8.1</option><option value="melody_strict">旧版单旋律 · 对照</option></select></label>
+          <label>起点（秒）<input id="audioStart" type="number" value="0" min="0" step="0.1"></label>
+          <label>时长（秒，0 表示整首）<input id="audioSeconds" type="number" value="0" min="0" max="1800" step="0.1"></label>
+        </div>
+        <small>旋律保留 V8.1：清晰起音段直接采用丰富伴奏结果并稍减低音；持续音段始终保留最高声部，最多 3 个声部，同音长音按音频证据合并。按局部起音特征判断，不固定切换时间；仍可能误判。原 MIDI 按原谱解析。</small>
+      </section>
+      <section class="setting-section"><h3>旋律转换</h3><p>参数更改后点击“应用并重新解析”，需要重新上传曲目。</p><div class="options-grid"><label>播放速度<select id="speedSelect"><option value="0.5">0.5 ×</option><option value="0.75">0.75 ×</option><option value="1" selected>1.0 × · 原速</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option><option value="2">2.0 ×</option></select></label><label>移调<select id="transposeSelect"><option value="-12">−12 · 低八度</option><option value="-5">−5 半音</option><option value="0" selected>0 · 原调</option><option value="5">＋5 半音</option><option value="12">＋12 · 高八度</option></select></label><label>最大力度<select id="strengthSelect"><option value="12288">12288 · 轻柔</option><option value="24576" selected>24576 · 标准</option><option value="32768">32768 · 较强</option></select></label><label>尾音衰减<select id="decaySelect"><option value="12">12 · 短</option><option value="13" selected>13 · 标准</option><option value="14">14 · 长</option><option value="15">15 · 更长</option></select></label></div><button id="applyOptions" class="outline-button" disabled>应用并重新解析</button></section>
+      <section class="setting-section"><h3>音量与增益</h3><p>首次试听请先取下耳机。启动静音，模拟音量 −30 dB，上限 −12 dB。</p><div class="form-row gain-controls"><label>数字增益<select id="gainSelect"><option value="0">x1 · 保守起步</option><option value="1">x2</option><option value="2">x4 · 可能削顶</option><option value="3">x8 · 可能削顶</option></select></label><button id="applyGain" class="outline-button" disabled>应用并停音</button></div><div class="volume-row"><span id="hpLabel">耳机音量：未读取</span><button id="volumeDown" class="outline-button" disabled>−3 dB</button><button id="volumeUp" class="outline-button" disabled>＋3 dB</button></div><small>数字增益改变会停止旧音符。长尾音仍受 8 声部轮换限制。</small></section>
+      <div class="setting-section"><button id="openDiagnostics" class="text-button">查看曲目摘要与开发日志 ↗</button></div>
+      <div class="safety-note">关闭页面或页面失联超过 12 秒，后台会尝试停止并静音。串口故障、强制结束后台或电脑休眠时不能保证停音；退出前请先停止并断开连接。</div>
+    </div>
+  </dialog>
+  <dialog id="confirmDialog" class="confirm-dialog"><h2 id="confirmTitle">确认操作</h2><p id="confirmText"></p><div><button id="confirmCancel" class="outline-button">取消</button><button id="confirmAccept" class="primary-button">继续</button></div></dialog>
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>
