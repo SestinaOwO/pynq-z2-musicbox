@@ -1,0 +1,22 @@
+Preparation verification — 2026-12-02
+
+PASS: 91 final submitted Vivado/Vitis/PC files match original SHA-256 values.
+PASS: Final XSA contains the expected 4,045,692-byte bitstream.
+      SHA-256: 62336739b1fa98814f3ef3a713f747a86602ee3ed315efcfabf0aa98a0d0a035
+PASS: All 20 file references in the Vivado XPR resolve inside the archive.
+PASS: All Python source files parse successfully.
+PASS: Local documentation links and image references resolve.
+PASS: PC local HTTP server serves HTML, JavaScript and CSS with status 200.
+      No serial port was opened for this check.
+PASS: Host regressions using original application C sources and synthetic MIDI.
+      Detailed output: host-tests-windows.txt
+
+NOT COMPLETED: Vivado 2025.2 RTL simulation rerun.
+      xvlog failed to launch; direct executable returned 0xC0000135
+      (STATUS_DLL_NOT_FOUND). Historical tests are not counted as this run.
+NOT RUN: Complete synthesis/place-and-route, Vitis platform rebuild,
+      physical board retest, real SD cold boot, audio transcription inference.
+PENDING: GitHub Actions on Linux, after a future upload.
+
+Original source directories were not modified. No remote repository was
+created, no GitHub upload was performed, and no project license was selected.

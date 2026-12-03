@@ -1,0 +1,30 @@
+ARPEGGIO.MID notes 36 holds 0 pairs 0
+CHORDS.MID notes 22 holds 0 pairs 4
+SUSTAIN.MID notes 18 holds 18 pairs 0
+TEMPO.MID notes 36 holds 12 pairs 0
+CHART/JUDGE PASS: four generated tracks, perfect taps/holds/pairs, 120 unseen charts, early release, pause.
+test_gain_and_cancel_update_state (test_scheduler.Scheduler.test_gain_and_cancel_update_state) ... ok
+test_hold_and_display_readers_do_not_retrigger (test_scheduler.Scheduler.test_hold_and_display_readers_do_not_retrigger) ... ok
+test_pause_freezes_time_resume_restores_remaining_holds (test_scheduler.Scheduler.test_pause_freezes_time_resume_restores_remaining_holds) ... ok
+test_stop_replay_and_upload_invalidate_view (test_scheduler.Scheduler.test_stop_replay_and_upload_invalidate_view) ... ok
+test_title_metadata_and_validation (test_scheduler.Scheduler.test_title_metadata_and_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK
+ARPEGGIO.MID 36 19313
+CHORDS.MID 72 19021
+SUSTAIN.MID 18 45875
+TEMPO.MID 36 31017
+test_generated_tracks_match_web_parser (test_midi_reader.MidiReader.test_generated_tracks_match_web_parser) ... ok
+test_running_status_pedal_and_tempo (test_midi_reader.MidiReader.test_running_status_pedal_and_tempo) ... ok
+test_truncated_and_invalid_headers_rejected (test_midi_reader.MidiReader.test_truncated_and_invalid_headers_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK
+BOARD HOST PASS: five SD tracks incl. unlisted MIDI; final buttons; pause/resume; mute; game-only SD; FAT16 high-score save/reload/interrupted tail/write failure. triggers=30
+GAME SCENES PASS: menu/play/pause/result.
+HOST REGRESSIONS PASS
